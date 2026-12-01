@@ -54,9 +54,6 @@ importers:
       '@sanity/preview-url-secret':
         specifier: ^4.1.5
         version: 4.1.5(@sanity/client@7.28.0)
-      '@sanity/react-loader':
-        specifier: ^2.3.0
-        version: 2.3.0(@sanity/types@5.31.2(@types/react@19.2.14))(react@19.2.5)(typescript@5.9.3)(vitest@4.1.12)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -2666,10 +2663,6 @@ packages:
     resolution: {integrity: sha512-gCnltbeB8BmXVLSr/6XHAA3tQmhJDMKXufOVRXYxAhIEv+5n9CtnxupjY5IzmdI+7v+G67TZV/8zCQhvaFlVww==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
-  '@sanity/core-loader@2.3.0':
-    resolution: {integrity: sha512-EldV7cQm2gSlJ4TUhkJ+QMdl3nAcx/OHkl04RLWYnHs2PAJNQD0KBcsunKSkgI4E7+U1+erCIM7wHBUpUMLMcg==}
-    engines: {node: '>=18'}
-
   '@sanity/descriptors@1.3.0':
     resolution: {integrity: sha512-S2KYYGRUVZy+FDjPp3meoyczbCjobSQvZcgNayo3oYlYS9Qz0E+6RezGxi/KOb6iF52Oir3LEXp9SVfIgEwNjg==}
     engines: {node: '>=18.0.0'}
@@ -2825,12 +2818,6 @@ packages:
     peerDependenciesMeta:
       prismjs:
         optional: true
-
-  '@sanity/react-loader@2.3.0':
-    resolution: {integrity: sha512-KsR5UyU3dUFOWEMwCk1FXT44eAQx7RHYMlvFsn511J/5ZsnnmZ9NuJf1wSE64j0zEctKcDHTkx8itXrWVCYdrA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      react: ^18.3 || ^19
 
   '@sanity/runtime-cli@15.2.1':
     resolution: {integrity: sha512-oSOEwDLFUbxIbiT2j1hyakMjfFuGu9+25ImkiebQIXcELoyskPjMeDpF+JKhbBfjs4IxSTEqunvyPrn4xxJ55A==}
@@ -4131,10 +4118,6 @@ packages:
 
   crelt@1.0.7:
     resolution: {integrity: sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==}
-
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
-    engines: {node: '>= 8'}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -10245,18 +10228,6 @@ snapshots:
       uuid: 14.0.3
       xstate: 5.33.4
 
-  '@sanity/core-loader@2.3.0(@sanity/types@5.31.2(@types/react@19.2.14))(typescript@5.9.3)(vitest@4.1.12)':
-    dependencies:
-      '@sanity/client': 8.17.0(vitest@4.1.12)
-      '@sanity/comlink': 4.0.3
-      '@sanity/presentation-comlink': 2.2.3(@sanity/types@5.31.2(@types/react@19.2.14))
-      '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))(typescript@5.9.3)
-      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))
-    transitivePeerDependencies:
-      - '@sanity/types'
-      - typescript
-      - vitest
-
   '@sanity/descriptors@1.3.0':
     dependencies:
       sha256-uint8array: 0.10.7
@@ -10524,17 +10495,6 @@ snapshots:
       '@sanity/uuid': 3.0.3
 
   '@sanity/prism-groq@1.1.2': {}
-
-  '@sanity/react-loader@2.3.0(@sanity/types@5.31.2(@types/react@19.2.14))(react@19.2.5)(typescript@5.9.3)(vitest@4.1.12)':
-    dependencies:
-      '@sanity/client': 8.17.0(vitest@4.1.12)
-      '@sanity/core-loader': 2.3.0(@sanity/types@5.31.2(@types/react@19.2.14))(typescript@5.9.3)(vitest@4.1.12)
-      '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))(typescript@5.9.3)
-      react: 19.2.5
-    transitivePeerDependencies:
-      - '@sanity/types'
-      - typescript
-      - vitest
 
   '@sanity/runtime-cli@15.2.1(@types/node@20.19.43)(bare-buffer@3.7.3)(lightningcss@1.33.0)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)':
     dependencies:
@@ -10836,15 +10796,6 @@ snapshots:
       - '@sanity/types'
       - typescript
 
-  '@sanity/visual-editing-csm@3.0.19(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))(typescript@5.9.3)':
-    dependencies:
-      '@sanity/client': 8.17.0(vitest@4.1.12)
-      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))
-      valibot: 1.5.0(typescript@5.9.3)
-    transitivePeerDependencies:
-      - '@sanity/types'
-      - typescript
-
   '@sanity/visual-editing-types@2.1.1(@sanity/client@7.28.0)(@sanity/types@5.31.2(@types/react@19.2.14))':
     dependencies:
       '@sanity/client': 7.28.0
@@ -10856,12 +10807,6 @@ snapshots:
       '@sanity/client': 7.28.0
     optionalDependencies:
       '@sanity/types': 6.25.0(@types/react@19.2.14)(vitest@4.1.12)
-
-  '@sanity/visual-editing-types@2.1.1(@sanity/client@8.17.0(vitest@4.1.12))(@sanity/types@5.31.2(@types/react@19.2.14))':
-    dependencies:
-      '@sanity/client': 8.17.0(vitest@4.1.12)
-    optionalDependencies:
-      '@sanity/types': 5.31.2(@types/react@19.2.14)
 
   '@sanity/visual-editing@6.2.1(@sanity/client@7.28.0)(@types/react@19.2.14)(next@16.4.6(@babel/core@7.29.16)(@types/node@20.19.43)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(styled-components@6.4.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(typescript@5.9.3)(vitest@4.1.12)':
     dependencies:
@@ -12085,12 +12030,6 @@ snapshots:
 
   crelt@1.0.7: {}
 
-  cross-spawn@7.0.6:
-    dependencies:
-      path-key: 3.1.1
-      shebang-command: 2.0.0
-      which: 2.0.2
-
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -12705,7 +12644,7 @@ snapshots:
       '@types/estree': 1.0.8
       ajv: 6.12.6
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@8.1.1)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
