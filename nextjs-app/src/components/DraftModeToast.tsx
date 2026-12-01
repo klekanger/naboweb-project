@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  useDraftModeEnvironment,
-  useIsPresentationTool,
-} from "next-sanity/hooks";
+import { useIsPresentationTool } from "next-sanity/hooks";
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
 import { toast } from "sonner";
@@ -11,7 +8,6 @@ import { disableDraftMode } from "@/app/actions";
 
 export default function DraftModeToast() {
   const isPresentationTool = useIsPresentationTool();
-  const env = useDraftModeEnvironment();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -21,10 +17,7 @@ export default function DraftModeToast() {
        * We delay the toast in case we're inside Presentation Tool
        */
       const toastId = toast("Utkastmodus aktivert", {
-        description:
-          env === "live"
-            ? "Innholdet er live, oppdateres automatisk"
-            : "Oppdater manuelt for å se endringer",
+        description: "Innholdet er live, oppdateres automatisk",
         duration: Infinity,
         action: {
           label: "Deaktiver",
@@ -40,7 +33,7 @@ export default function DraftModeToast() {
         toast.dismiss(toastId);
       };
     }
-  }, [env, router, isPresentationTool]);
+  }, [router, isPresentationTool]);
 
   useEffect(() => {
     if (pending) {

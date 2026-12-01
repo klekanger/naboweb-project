@@ -1,5 +1,5 @@
 import MessagePage from "@/components/pages/messageBoard/MessagePage";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import { messageByIdQuery } from "@/sanity/lib/queries";
 import NotLoggedIn from "@/components/NotLoggedIn";
 import { getUserWithRole, RESIDENT_ROLES } from "@/lib/requireRole";
@@ -15,7 +15,7 @@ export default async function MessagePageIdRoute(props: MessagePageParams) {
 
   const params = await props.params;
 
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: messageByIdQuery,
     params: { id: params.id },
     perspective: "published",

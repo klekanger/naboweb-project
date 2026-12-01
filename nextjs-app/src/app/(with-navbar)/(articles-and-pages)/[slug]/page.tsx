@@ -1,8 +1,8 @@
 import Article from "@/components/Article";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch, sanityFetchUncached } from "@/sanity/lib/live";
 import { pageBySlugQuery, pageSlugs } from "@/sanity/lib/queries";
 import { urlForOpenGraphImage } from "@/sanity/lib/utils";
-import { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
 import { toPlainText } from "next-sanity";
 import type { Image as SanityImage } from "sanity";
 import { cacheLife, cacheTag } from "next/cache";
@@ -15,24 +15,11 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  "use cache";
-  cacheLife("days");
-
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  // Resolve params outside the cache boundary; the cached fetch is keyed by slug only
   const params = await props.params;
-  cacheTag("page");
-  cacheTag(`page:${params.slug}`);
-
-  const { data: pageData } = await sanityFetch({
-    query: pageBySlugQuery,
-    params: { slug: params.slug },
-    // Use the published perspective in generateMetadata
-    perspective: "published",
-    stega: false,
-  });
+  // Use the published perspective in generateMetadata
+  const pageData = await fetchCachedPage(params.slug);
 
   const description = toPlainText(pageData?.overview ?? []) ?? "";
   let ogImage = "/og_naboweb.webp";
@@ -96,6 +83,7 @@ async function fetchCachedPage(slug: string) {
     query: pageBySlugQuery,
     params: { slug },
     perspective: "published",
+    stega: false,
   });
 
   return data;
@@ -103,7 +91,7 @@ async function fetchCachedPage(slug: string) {
 
 // Dynamic function for fetching page data (used when in draft mode)
 async function fetchDynamicPage(slug: string) {
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: pageBySlugQuery,
     params: { slug },
   });

@@ -10,7 +10,7 @@ import {
   pageNumberFromOptionalCatchAll,
   totalPagesFromCount,
 } from "@/lib/pagination";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import {
   allBlogCollectionQuery,
   blogCollectionQuery,
@@ -92,7 +92,7 @@ async function BlogCollectionContent(props: BlogCollectionParams) {
 
   const slice = groqSliceRange(pageNumber, BLOG_COLLECTION_POSTS_PER_PAGE);
 
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: isLoggedIn ? allBlogCollectionQuery : blogCollectionQuery,
     params: isLoggedIn
       ? slice

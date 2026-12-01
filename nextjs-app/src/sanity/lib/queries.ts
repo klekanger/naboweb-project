@@ -1,4 +1,4 @@
-import { defineQuery, groq } from "next-sanity";
+import { defineQuery } from "next-sanity";
 import { client } from "../lib/client";
 
 export const userSubscriptionStatusQuery = defineQuery(`
@@ -279,7 +279,7 @@ export async function countMessages() {
   return client.fetch(countMessagesQuery);
 }
 
-export const blogCollectionQuery = groq`
+export const blogCollectionQuery = defineQuery(`
   *[_type=="blogPost" && 
   privatePost==$isPrivate] | order(_createdAt desc) [$start...$end]
   {
@@ -292,9 +292,9 @@ export const blogCollectionQuery = groq`
     title,
     "slug": slug.current
   }      
-`;
+`);
 
-export const allBlogCollectionQuery = groq`
+export const allBlogCollectionQuery = defineQuery(`
   *[_type=="blogPost"] | order(_createdAt desc) [$start...$end]
   {
     _id,
@@ -306,7 +306,7 @@ export const allBlogCollectionQuery = groq`
     title,
     "slug": slug.current
   }      
-`;
+`);
 
 export const pageSlugs = defineQuery(`
   *[_type == "page" && defined(slug.current)]

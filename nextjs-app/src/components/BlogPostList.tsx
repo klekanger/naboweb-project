@@ -1,8 +1,7 @@
-import BlogPostItem from "@/components/BlogPostItem";
-import { BlogBySlugQueryResult } from "@/types/sanity.types";
+import BlogPostItem, { type BlogPostItemProps } from "@/components/BlogPostItem";
 
 export default function BlogPostList(props: {
-  posts: BlogBySlugQueryResult[];
+  posts: BlogPostItemProps["post"][];
   className?: string;
 }) {
   const { posts, className } = props ?? {};

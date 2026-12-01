@@ -9,7 +9,7 @@ import {
   pageNumberFromOptionalCatchAll,
   totalPagesFromCount,
 } from "@/lib/pagination";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import {
   blogCollectionQuery,
   countBlogPosts,
@@ -56,7 +56,7 @@ async function PrivateInfoContent(props: Props) {
 
   const slice = groqSliceRange(pageNumber, INFORMATION_PRIVATE_BLOG_POSTS_PER_PAGE);
 
-  const { data: blogPosts } = await sanityFetch({
+  const { data: blogPosts } = await sanityFetchUncached({
     query: blogCollectionQuery,
     params: {
       ...slice,
@@ -64,7 +64,7 @@ async function PrivateInfoContent(props: Props) {
     },
   });
 
-  const { data: documentMenu } = await sanityFetch({
+  const { data: documentMenu } = await sanityFetchUncached({
     query: documentMenuQuery,
   });
 
