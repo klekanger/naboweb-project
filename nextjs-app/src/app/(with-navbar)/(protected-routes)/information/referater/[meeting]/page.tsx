@@ -1,5 +1,5 @@
 import MeetingMinutesDetails from "@/components/document-library/MeetingMinutesDetails";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import { meetingMinutesByIdQuery } from "@/sanity/lib/queries";
 import NotLoggedIn from "@/components/NotLoggedIn";
 import { getUserWithRole, RESIDENT_ROLES } from "@/lib/requireRole";
@@ -17,7 +17,7 @@ export default async function PageMeetingMinutesDetailsRoute(props: Props) {
   if (!(await getUserWithRole(RESIDENT_ROLES))) return <NotLoggedIn />;
 
   const params = await props.params;
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: meetingMinutesByIdQuery,
     params: { meeting: params?.meeting },
   });

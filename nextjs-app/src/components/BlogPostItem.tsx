@@ -1,12 +1,17 @@
 import { urlForImage } from "@/sanity/lib/utils";
-import { BlogBySlugQueryResult } from "@/types/sanity.types";
+import type {
+  AllBlogCollectionQueryResult,
+  BlogCollectionQueryResult,
+} from "@/types/sanity.types";
 import { toPlainText } from "next-sanity";
 import Image from "next/image";
 import Link from "next/link";
 import type { Image as SanityImage } from "sanity";
 
 export type BlogPostItemProps = {
-  post: BlogBySlugQueryResult;
+  post:
+    | BlogCollectionQueryResult[number]
+    | AllBlogCollectionQueryResult[number];
 };
 
 export default function BlogPostItem({ post }: BlogPostItemProps) {

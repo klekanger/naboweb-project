@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { defineQuery } from "next-sanity";
 import { BLOG_COLLECTION_POSTS_PER_PAGE, SITE_URL } from "@/lib/constants";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import { countBlogPosts } from "@/sanity/lib/queries";
 
 type SitemapSlugEntry = {
@@ -30,12 +30,12 @@ function toLastModifiedDate(value: string | undefined) {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ data: pages }, { data: blogPosts }, publicBlogPostCount] =
     await Promise.all([
-      sanityFetch({
+      sanityFetchUncached({
         query: pageSitemapEntriesQuery,
         perspective: "published",
         stega: false,
       }),
-      sanityFetch({
+      sanityFetchUncached({
         query: publicBlogSitemapEntriesQuery,
         perspective: "published",
         stega: false,

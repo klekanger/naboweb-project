@@ -1,7 +1,7 @@
 "use server";
 
 import { getUserWithRole, RESIDENT_ROLES, rolesOf } from "@/lib/requireRole";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import { userSubscriptionStatusQuery } from "@/sanity/lib/queries";
 
 export type GetUserSubscriptionStatusReturn = {
@@ -42,7 +42,7 @@ export async function getUserSubscriptionStatus(
   }
 
   try {
-    const { data } = await sanityFetch({
+    const { data } = await sanityFetchUncached({
       query: userSubscriptionStatusQuery,
       params: { id: userId },
       perspective: "published",

@@ -89,7 +89,7 @@ async function ClerkBodyContent({ children }: { children: React.ReactNode }) {
           )}
 
           {/* The <SanityLive> component is responsible for making all sanityFetch calls in your application live, so should always be rendered. */}
-          <SanityLive onError={handleError} />
+          <SanityLive includeDrafts={isDraftMode} onError={handleError} />
         </Providers>
         {children}
       </body>
@@ -132,7 +132,7 @@ export default async function RootLayout({
               />
               <Providers>
                 <Toaster />
-                <SanityLive onError={handleError} />
+                <SanityLive includeDrafts={false} onError={handleError} />
               </Providers>
               {children}
             </body>

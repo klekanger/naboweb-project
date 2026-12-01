@@ -46,4 +46,4 @@ export const loadQuery = (async (
     },
     perspective,
   });
-}) satisfies typeof queryStore.loadQuery;
+});

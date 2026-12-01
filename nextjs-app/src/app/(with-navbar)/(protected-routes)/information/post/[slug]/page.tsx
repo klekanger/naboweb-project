@@ -1,5 +1,5 @@
 import Article from "@/components/Article";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import { privateBlogBySlugQuery } from "@/sanity/lib/queries";
 import NotLoggedIn from "@/components/NotLoggedIn";
 import { getUserWithRole, RESIDENT_ROLES } from "@/lib/requireRole";
@@ -20,7 +20,7 @@ export default async function PrivateBlogRoute(props: Props) {
 
   const params = await props.params;
 
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: privateBlogBySlugQuery,
     params: { slug: params.slug },
   });

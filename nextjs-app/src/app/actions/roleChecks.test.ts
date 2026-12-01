@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => {
     currentUser: vi.fn(),
     users,
     invitations: { createInvitation: vi.fn() },
-    sanityFetch: vi.fn(),
+    sanityFetchUncached: vi.fn(),
     clientFetch: vi.fn(),
     sanityDelete: vi.fn(),
   };
@@ -30,7 +30,7 @@ vi.mock("@/sanity/lib/client", () => ({
   client: { fetch: mocks.clientFetch },
   clientWithWriteAccess: { delete: mocks.sanityDelete },
 }));
-vi.mock("@/sanity/lib/live", () => ({ sanityFetch: mocks.sanityFetch }));
+vi.mock("@/sanity/lib/live", () => ({ sanityFetchUncached: mocks.sanityFetchUncached }));
 
 // setup.ts mocks several actions globally for component tests; load the real ones.
 const actual = <T>(path: string) => vi.importActual<T>(path);
@@ -94,7 +94,7 @@ const expectNothingTouched = () => {
   for (const fn of Object.values(mocks.users)) expect(fn).not.toHaveBeenCalled();
   expect(mocks.invitations.createInvitation).not.toHaveBeenCalled();
   expect(mocks.clientFetch).not.toHaveBeenCalled();
-  expect(mocks.sanityFetch).not.toHaveBeenCalled();
+  expect(mocks.sanityFetchUncached).not.toHaveBeenCalled();
   expect(mocks.sanityDelete).not.toHaveBeenCalled();
 };
 
@@ -136,14 +136,14 @@ describe.each([
   [
     "getUserSubscriptionStatus",
     (userId: string) => getUserSubscriptionStatus(userId),
-    () => mocks.sanityFetch,
+    () => mocks.sanityFetchUncached,
   ],
 ] as const)("%s (own account, or admin)", (_name, call, backend) => {
   beforeEach(() => {
     mocks.users.updateUserMetadata.mockResolvedValue({
       publicMetadata: { emailSubscription: false },
     });
-    mocks.sanityFetch.mockResolvedValue({ data: { emailSubscription: true } });
+    mocks.sanityFetchUncached.mockResolvedValue({ data: { emailSubscription: true } });
   });
 
   it.each(denied)("returns 401 when %s", async (_label, value) => {

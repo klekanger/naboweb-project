@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   currentUser: vi.fn(),
-  sanityFetch: vi.fn(),
+  sanityFetchUncached: vi.fn(),
   clientFetch: vi.fn(),
   redirect: vi.fn((to: string) => {
     throw new Error(`NEXT_REDIRECT:${to}`);
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@clerk/nextjs/server", () => ({ currentUser: mocks.currentUser }));
-vi.mock("@/sanity/lib/live", () => ({ sanityFetch: mocks.sanityFetch }));
+vi.mock("@/sanity/lib/live", () => ({ sanityFetchUncached: mocks.sanityFetchUncached }));
 vi.mock("@/sanity/lib/client", () => ({
   client: { fetch: mocks.clientFetch },
 }));
@@ -69,17 +69,17 @@ describe("resident pages", () => {
       const result = (await render()) as { type?: unknown };
 
       expect(result.type).toBe(NotLoggedIn);
-      expect(mocks.sanityFetch).not.toHaveBeenCalled();
+      expect(mocks.sanityFetchUncached).not.toHaveBeenCalled();
     },
   );
 
   it("fetches data for a resident", async () => {
     mocks.currentUser.mockResolvedValue(withRoles(["user"]));
-    mocks.sanityFetch.mockResolvedValue({ data: [] });
+    mocks.sanityFetchUncached.mockResolvedValue({ data: [] });
 
     await DocumentsIndex();
 
-    expect(mocks.sanityFetch).toHaveBeenCalled();
+    expect(mocks.sanityFetchUncached).toHaveBeenCalled();
   });
 
   it("no longer prerenders protected dynamic routes", () => {

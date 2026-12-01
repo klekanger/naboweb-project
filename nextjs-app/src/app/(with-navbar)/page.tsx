@@ -2,7 +2,7 @@ import NewUserIntro from "@/components/NewUserIntro";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import Showcase from "@/components/sections/Showcase";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch, sanityFetchUncached } from "@/sanity/lib/live";
 import { cacheLife, cacheTag } from "next/cache";
 import { draftMode } from "next/headers";
 
@@ -30,6 +30,7 @@ async function fetchCachedFrontpageData() {
       return sanityFetch({
         query: frontpageHeroQuery,
         perspective: "published",
+        stega: false,
       });
     })(),
     (async () => {
@@ -37,6 +38,7 @@ async function fetchCachedFrontpageData() {
       return sanityFetch({
         query: frontpageServicesQuery,
         perspective: "published",
+        stega: false,
       });
     })(),
     (async () => {
@@ -45,6 +47,7 @@ async function fetchCachedFrontpageData() {
       return sanityFetch({
         query: showcaseQuery,
         perspective: "published",
+        stega: false,
       });
     })(),
     (async () => {
@@ -52,6 +55,7 @@ async function fetchCachedFrontpageData() {
       return sanityFetch({
         query: newUserIntroQuery,
         perspective: "published",
+        stega: false,
       });
     })(),
   ]);
@@ -72,10 +76,10 @@ async function fetchDynamicFrontpageData() {
     { data: showcaseContent },
     { data: newUserIntroContent },
   ] = await Promise.all([
-    sanityFetch({ query: frontpageHeroQuery }),
-    sanityFetch({ query: frontpageServicesQuery }),
-    sanityFetch({ query: showcaseQuery }),
-    sanityFetch({ query: newUserIntroQuery }),
+    sanityFetchUncached({ query: frontpageHeroQuery }),
+    sanityFetchUncached({ query: frontpageServicesQuery }),
+    sanityFetchUncached({ query: showcaseQuery }),
+    sanityFetchUncached({ query: newUserIntroQuery }),
   ]);
 
   return {

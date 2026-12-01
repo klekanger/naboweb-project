@@ -4,7 +4,7 @@ import {
   countMessagesQuery,
   messageboardQuery,
 } from "@/sanity/lib/queries";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetchUncached } from "@/sanity/lib/live";
 import NotLoggedIn from "@/components/NotLoggedIn";
 import { getUserWithRole, RESIDENT_ROLES } from "@/lib/requireRole";
 import PaginationControls from "@/components/common/PaginationControls";
@@ -25,7 +25,7 @@ async function MessageBoardContent({
   const messageCount = await countMessages();
 
   const [{ data: messages }, { data: totalMessages }] = await Promise.all([
-    sanityFetch({
+    sanityFetchUncached({
       query: messageboardQuery,
       params: {
         start: Number(page) * messagesPerPage,
@@ -34,7 +34,7 @@ async function MessageBoardContent({
       perspective: "published",
       stega: false,
     }),
-    sanityFetch({
+    sanityFetchUncached({
       query: countMessagesQuery,
       perspective: "published",
       stega: false,

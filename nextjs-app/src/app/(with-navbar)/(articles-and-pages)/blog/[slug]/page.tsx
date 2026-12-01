@@ -1,6 +1,6 @@
 import Article from "@/components/Article";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch, sanityFetchUncached } from "@/sanity/lib/live";
 import { blogBySlugQuery, blogSlugs } from "@/sanity/lib/queries";
 import { urlForOpenGraphImage } from "@/sanity/lib/utils";
 import { Authors } from "@/types/sanity.types";
@@ -20,19 +20,9 @@ export async function generateMetadata(
   props: Props,
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  "use cache";
-  cacheLife("days");
-
+  // Resolve params and parent outside the cache boundary; the cached fetch is keyed by slug only
   const params = await props.params;
-  cacheTag("blogPost");
-  cacheTag(`blogPost:${params.slug}`);
-
-  const { data } = await sanityFetch({
-    query: blogBySlugQuery,
-    params: { slug: params.slug },
-    perspective: "published",
-    stega: false,
-  });
+  const data = await fetchCachedBlogPost(params.slug);
 
   const parentResult = await parent;
   const previousImages = parentResult.openGraph?.images ?? [];
@@ -105,6 +95,7 @@ async function fetchCachedBlogPost(slug: string) {
     query: blogBySlugQuery,
     params: { slug },
     perspective: "published",
+    stega: false,
   });
 
   return data;
@@ -112,7 +103,7 @@ async function fetchCachedBlogPost(slug: string) {
 
 // Dynamic function for fetching blog post data (used when in draft mode)
 async function fetchDynamicBlogPost(slug: string) {
-  const { data } = await sanityFetch({
+  const { data } = await sanityFetchUncached({
     query: blogBySlugQuery,
     params: { slug },
   });
